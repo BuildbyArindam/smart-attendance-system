@@ -1,0 +1,540 @@
+# =============================================================================
+# FILE: /backend/requirements.txt
+# PROJECT: Smart Attendance & Sentiment Analysis System
+# DESCRIPTION: All Python backend dependencies with pinned versions.
+#              Organized by category. Compatible with Python 3.10.
+#
+# INSTALL:
+#   pip install -r requirements.txt
+#
+# NOTE: torch + dlib + face_recognition are large — first install may take
+#       10–20 minutes. On Linux, dlib requires cmake + build-essential.
+#       On Windows, use pre-built dlib wheels from:
+#       https://github.com/jloh02/dlib/releases
+#
+# SYSTEM DEPS (Ubuntu/Debian):
+#   sudo apt-get install -y cmake build-essential libopenblas-dev \
+#       liblapack-dev libx11-dev libgtk-3-dev python3-dev
+# =============================================================================
+
+
+# ===========================================================================
+# SECTION 1: WEB FRAMEWORK — Flask & Extensions
+# ===========================================================================
+
+# Core Flask web framework
+Flask==3.0.3
+
+# Cross-Origin Resource Sharing (CORS) support for React frontend
+Flask-Cors==4.0.1
+
+# JWT authentication tokens (access + refresh token support)
+Flask-JWT-Extended==4.6.0
+
+# WebSocket / Socket.IO integration for real-time attendance streaming
+Flask-SocketIO==5.3.6
+
+# Async support for Flask (required for async route handlers)
+asgiref==3.8.1
+
+# Werkzeug — WSGI utility library (Flask dependency, pinned for stability)
+Werkzeug==3.0.3
+
+# Click — CLI utilities (Flask dependency)
+click==8.1.7
+
+# itsdangerous — token signing (Flask session security)
+itsdangerous==2.2.0
+
+# Jinja2 — template engine (Flask dependency)
+Jinja2==3.1.4
+
+# MarkupSafe — string safety for Jinja2
+MarkupSafe==2.1.5
+
+
+# ===========================================================================
+# SECTION 2: DATABASE — SQLAlchemy, PostgreSQL, Migrations
+# ===========================================================================
+
+# SQLAlchemy 2.0 ORM — async + sync session support
+SQLAlchemy==2.0.31
+
+# psycopg2 binary — PostgreSQL adapter (pre-compiled, no build needed)
+psycopg2-binary==2.9.9
+
+# Alembic — database migrations (works with SQLAlchemy 2.0)
+alembic==1.13.2
+
+# greenlet — required by SQLAlchemy async engine
+greenlet==3.0.3
+
+
+# ===========================================================================
+# SECTION 3: CACHING & MESSAGE BROKER — Redis, Celery
+# ===========================================================================
+
+# Redis Python client — caching, rate limiting, session storage
+redis==5.0.8
+
+# Celery — distributed task queue (nightly analytics, notification jobs)
+celery==5.4.0
+
+# Celery Redis broker + result backend support
+celery[redis]==5.4.0
+
+# kombu — messaging library (Celery dependency)
+kombu==5.3.4
+
+# billiard — multiprocessing (Celery dependency)
+billiard==4.2.0
+
+# vine — async primitives (Celery dependency)
+vine==5.1.0
+
+# amqp — AMQP client (Celery dependency)
+amqp==5.2.0
+
+# click-didyoumean — Celery CLI helper
+click-didyoumean==0.3.1
+
+# click-plugins — Celery CLI helper
+click-plugins==1.1.1
+
+# click-repl — Celery CLI helper
+click-repl==0.3.0
+
+
+# ===========================================================================
+# SECTION 4: DEEP LEARNING & NLP — Transformers, PyTorch, VADER
+# ===========================================================================
+
+# HuggingFace Transformers — DistilBERT sentiment model
+transformers==4.44.0
+
+# PyTorch — deep learning backend for FER + DistilBERT
+# CPU-only build (smaller, no CUDA required for development)
+# For GPU: pip install torch==2.4.0+cu121 --index-url https://download.pytorch.org/whl/cu121
+torch==2.4.0
+
+# torchvision — image transforms for PyTorch models
+torchvision==0.19.0
+
+# torchaudio — audio support (torch dependency, keep version-aligned)
+torchaudio==2.4.0
+
+# HuggingFace tokenizers — fast tokenization for DistilBERT
+tokenizers==0.19.1
+
+# HuggingFace datasets — used for model evaluation
+datasets==2.21.0
+
+# safetensors — secure model weight loading (HuggingFace format)
+safetensors==0.4.4
+
+# Accelerate — HuggingFace training/inference acceleration
+accelerate==0.33.0
+
+# VADER Sentiment — rule-based NLP sentiment for text feedback
+vaderSentiment==3.3.2
+
+# NLTK — tokenization, stopwords, lemmatization for text pipeline
+nltk==3.9.1
+
+# scikit-learn — ML utilities (TF-IDF, cosine similarity, label encoding)
+scikit-learn==1.5.1
+
+# scipy — scientific computing (used by scikit-learn + signal processing)
+scipy==1.14.0
+
+# numpy — numerical computing (core dependency for all ML)
+numpy==1.26.4
+
+# pandas — data manipulation for analytics + report generation
+pandas==2.2.2
+
+# joblib — parallel processing (scikit-learn dependency)
+joblib==1.4.2
+
+# threadpoolctl — thread control (scikit-learn dependency)
+threadpoolctl==3.5.0
+
+# regex — enhanced regex (HuggingFace tokenizers dependency)
+regex==2024.7.24
+
+# tqdm — progress bars for model downloads + batch processing
+tqdm==4.66.5
+
+# filelock — safe model weight file access (HuggingFace dependency)
+filelock==3.15.4
+
+# huggingface-hub — model hub downloads (transformers dependency)
+huggingface-hub==0.24.6
+
+# fsspec — filesystem abstraction (datasets dependency)
+fsspec==2024.6.1
+
+# pyarrow — columnar data format (datasets dependency)
+pyarrow==17.0.0
+
+# multiprocess — parallel data loading (datasets dependency)
+multiprocess==0.70.16
+
+# xxhash — fast hashing (datasets dependency)
+xxhash==3.5.0
+
+# dill — extended pickle (datasets dependency)
+dill==0.3.8
+
+# aiohttp — async HTTP client (HuggingFace Hub dependency)
+aiohttp==3.10.3
+
+
+# ===========================================================================
+# SECTION 5: FACE RECOGNITION — OpenCV, dlib, face_recognition, FER, MediaPipe
+# ===========================================================================
+
+# face_recognition — high-level face encoding + comparison (uses dlib)
+face-recognition==1.3.0
+
+# face_recognition_models — pre-trained dlib face models
+face-recognition-models==0.3.0
+
+# dlib — face landmark detection (68-point), HOG face detector
+# NOTE: Requires cmake + build-essential on Linux
+# On Windows: pip install dlib-19.24.0-cp310-cp310-win_amd64.whl
+dlib==19.24.6
+
+# OpenCV — camera capture, frame processing, image transforms
+opencv-python==4.10.0.84
+
+# opencv-contrib-python — extra CV algorithms (LBPH face recognizer, etc.)
+# NOTE: Cannot install BOTH opencv-python AND opencv-contrib-python
+#       Comment out opencv-python above if using contrib version
+# opencv-contrib-python==4.10.0.84
+
+# FER — Facial Emotion Recognition (wraps MTCNN + emotion CNN)
+fer==22.5.1
+
+# MTCNN — Multi-task CNN face detector (used by FER + standalone)
+mtcnn==0.1.1
+
+# MediaPipe — hand/pose/face mesh landmarks (Google)
+mediapipe==0.10.14
+
+# imutils — OpenCV utility functions (frame resizing, rotation helpers)
+imutils==0.5.4
+
+# Pillow — image I/O (used by FER, OpenCV, Transformers)
+Pillow==10.4.0
+
+# imageio — image reading/writing (used by various CV libs)
+imageio==2.35.1
+
+# scikit-image — advanced image processing (quality scoring)
+scikit-image==0.24.0
+
+
+# ===========================================================================
+# SECTION 6: CONFIGURATION & SECURITY
+# ===========================================================================
+
+# Pydantic Settings — typed environment variable management
+pydantic-settings==2.4.0
+
+# Pydantic v2 — data validation + serialization (schemas, request bodies)
+pydantic==2.8.2
+
+# bcrypt — password hashing (used by security.py)
+bcrypt==4.2.0
+
+# python-dotenv — .env file loading
+python-dotenv==1.0.1
+
+# cryptography — Fernet encryption for face encoding files
+cryptography==43.0.0
+
+# PyJWT — JWT encode/decode (Flask-JWT-Extended dependency)
+PyJWT==2.9.0
+
+# passlib — password utilities (bcrypt wrapper with fallback)
+passlib==1.7.4
+
+# cffi — C Foreign Function Interface (cryptography dependency)
+cffi==1.17.0
+
+# pycparser — C parser (cffi dependency)
+pycparser==2.22
+
+
+# ===========================================================================
+# SECTION 7: HTTP & NETWORKING
+# ===========================================================================
+
+# Requests — HTTP client for inter-service calls + webhook delivery
+requests==2.32.3
+
+# urllib3 — HTTP client (requests dependency)
+urllib3==2.2.2
+
+# certifi — SSL certificates
+certifi==2024.7.4
+
+# charset-normalizer — encoding detection (requests dependency)
+charset-normalizer==3.3.2
+
+# idna — internationalized domain names (requests dependency)
+idna==3.7
+
+# python-socketio — Socket.IO server (Flask-SocketIO dependency)
+python-socketio==5.11.3
+
+# python-engineio — Engine.IO transport (python-socketio dependency)
+python-engineio==4.9.1
+
+# bidict — bidirectional dict (python-socketio dependency)
+bidict==0.23.1
+
+# simple-websocket — WebSocket transport (python-engineio dependency)
+simple-websocket==1.0.0
+
+# wsproto — WebSocket protocol (simple-websocket dependency)
+wsproto==1.2.0
+
+# h11 — HTTP/1.1 state machine (wsproto dependency)
+h11==0.14.0
+
+
+# ===========================================================================
+# SECTION 8: REPORT GENERATION — PDF, Excel
+# ===========================================================================
+
+# ReportLab — PDF generation (attendance + analytics reports)
+reportlab==4.2.2
+
+# openpyxl — Excel (.xlsx) export for attendance sheets
+openpyxl==3.1.5
+
+# et-xmlfile — XML streaming (openpyxl dependency)
+et-xmlfile==1.1.0
+
+# xlsxwriter — alternative Excel writer (richer chart support)
+XlsxWriter==3.2.0
+
+
+# ===========================================================================
+# SECTION 9: EMAIL
+# ===========================================================================
+
+# Flask-Mail — email sending for notifications + OTP
+Flask-Mail==0.10.0
+
+
+# ===========================================================================
+# SECTION 10: PRODUCTION SERVER
+# ===========================================================================
+
+# Gunicorn — WSGI production server (multi-worker, pre-fork model)
+gunicorn==23.0.0
+
+# eventlet — async worker for Gunicorn + Socket.IO (gevent alternative)
+eventlet==0.37.0
+
+# gevent — another async option for Gunicorn + Socket.IO
+# gevent==24.2.1
+
+# gevent-websocket — WebSocket support for gevent workers
+# gevent-websocket==0.10.1
+
+
+# ===========================================================================
+# SECTION 11: TESTING
+# ===========================================================================
+
+# Pytest — test runner
+pytest==8.3.2
+
+# pytest-cov — code coverage plugin
+pytest-cov==5.0.0
+
+# pytest-flask — Flask-specific test fixtures
+pytest-flask==1.3.0
+
+# pytest-asyncio — async test support
+pytest-asyncio==0.23.8
+
+# Faker — fake data generation for test fixtures
+Faker==27.0.0
+
+# factory-boy — test factory patterns (works with Faker)
+factory-boy==3.3.1
+
+# coverage — code coverage measurement
+coverage==7.6.1
+
+# responses — mock HTTP responses in tests
+responses==0.25.3
+
+# freezegun — mock datetime in tests (attendance time-based tests)
+freezegun==1.5.1
+
+
+# ===========================================================================
+# SECTION 12: LOGGING & MONITORING
+# ===========================================================================
+
+# structlog — structured logging with JSON output
+structlog==24.4.0
+
+# colorlog — colored console log output
+colorlog==6.8.2
+
+# python-json-logger — JSON log formatter (for production log aggregators)
+python-json-logger==2.0.7
+
+# sentry-sdk — error tracking (optional, comment out if not using Sentry)
+# sentry-sdk==2.13.0
+
+
+# ===========================================================================
+# SECTION 13: UTILITIES & HELPERS
+# ===========================================================================
+
+# python-dateutil — flexible date parsing
+python-dateutil==2.9.0
+
+# pytz — timezone support (IST/Asia-Kolkata for attendance timestamps)
+pytz==2024.1
+
+# tzdata — timezone database (pytz dependency on some platforms)
+tzdata==2024.1
+
+# marshmallow — object serialization (alternative to Pydantic for some layers)
+marshmallow==3.21.3
+
+# attrs — class utilities (marshmallow dependency)
+attrs==24.2.0
+
+# six — Python 2/3 compat layer (legacy dependency of some packages)
+six==1.16.0
+
+# packaging — version parsing utilities
+packaging==24.1
+
+# typing-extensions — backported typing hints for Python 3.10
+typing_extensions==4.12.2
+
+# annotated-types — Pydantic v2 dependency
+annotated-types==0.7.0
+
+# pydantic-core — Pydantic v2 Rust core
+pydantic-core==2.20.1
+
+# Mako — Alembic migration template engine
+Mako==1.3.5
+
+# python-multipart — multipart form data parsing (file uploads)
+python-multipart==0.0.9
+
+# Babel — internationalization (date/number formatting in reports)
+Babel==2.15.0
+
+# pyzmq — ZeroMQ (Celery dependency for some transports)
+pyzmq==26.2.0
+
+# msgpack — efficient binary serialization (Redis caching optimization)
+msgpack==1.1.0
+
+# apscheduler — in-process task scheduling (alternative to Celery for simple jobs)
+APScheduler==3.10.4
+
+# tenacity — retry logic with exponential backoff (for DB + Redis reconnects)
+tenacity==9.0.0
+
+# cachetools — in-memory LRU/TTL cache (for hot-path ML model caching)
+cachetools==5.5.0
+
+# wrapt — function wrapping utilities (used by various decorators)
+wrapt==1.16.0
+
+# Deprecated — @deprecated decorator utility
+Deprecated==1.2.14
+
+# protobuf — Protocol Buffers (MediaPipe + TensorFlow dependency)
+protobuf==4.25.4
+
+# absl-py — Abseil Python (MediaPipe + TensorFlow dependency)
+absl-py==2.1.0
+
+# flatbuffers — efficient serialization (MediaPipe dependency)
+flatbuffers==24.3.25
+
+# sounddevice — audio I/O (optional — for future audio-based engagement)
+# sounddevice==0.5.0
+
+# Markdown — markdown rendering (documentation + report generation)
+Markdown==3.7
+
+# PyYAML — YAML config parsing (Docker + CI/CD config reading)
+PyYAML==6.0.2
+
+# tomli — TOML config parsing (pyproject.toml support)
+tomli==2.0.1
+
+# iniconfig — INI config parsing (pytest dependency)
+iniconfig==2.0.0
+
+# pluggy — plugin framework (pytest dependency)
+pluggy==1.5.0
+
+# exceptiongroup — exception groups (pytest dependency on Python 3.10)
+exceptiongroup==1.2.2
+
+# mypy-extensions — type checking extensions
+mypy-extensions==1.0.0
+
+# networkx — graph algorithms (scikit-image dependency)
+networkx==3.3
+
+# lazy-loader — lazy module loading (scikit-image dependency)
+lazy-loader==0.4
+
+# tifffile — TIFF I/O (scikit-image dependency)
+tifffile==2024.8.10
+
+# contourpy — contour plots (matplotlib dependency)
+contourpy==1.2.1
+
+# cycler — color cycling (matplotlib dependency)
+cycler==0.12.1
+
+# fonttools — font handling (matplotlib dependency)
+fonttools==4.53.1
+
+# kiwisolver — constraint solver (matplotlib dependency)
+kiwisolver==1.4.5
+
+# pyparsing — parser (matplotlib dependency)
+pyparsing==3.1.4
+
+# matplotlib — plotting (optional: for server-side chart generation in PDFs)
+matplotlib==3.9.2
+
+
+# ===========================================================================
+# END OF requirements.txt
+#
+# QUICK REFERENCE — Most Important Packages:
+#
+#   WEB:         Flask==3.0.3, Flask-JWT-Extended==4.6.0
+#   DB:          SQLAlchemy==2.0.31, psycopg2-binary==2.9.9, alembic==1.13.2
+#   CACHE:       redis==5.0.8, celery==5.4.0
+#   NLP:         transformers==4.44.0, vaderSentiment==3.3.2, nltk==3.9.1
+#   DEEP LEARN:  torch==2.4.0, scikit-learn==1.5.1
+#   FACE:        face-recognition==1.3.0, dlib==19.24.6, opencv-python==4.10.0.84
+#   EMOTION:     fer==22.5.1, mediapipe==0.10.14
+#   SECURITY:    bcrypt==4.2.0, cryptography==43.0.0, pydantic-settings==2.4.0
+#   REPORTS:     reportlab==4.2.2, openpyxl==3.1.5
+#   SERVER:      gunicorn==23.0.0, eventlet==0.37.0
+#   TESTING:     pytest==8.3.2, pytest-cov==5.0.0, Faker==27.0.0
+# ===========================================================================
